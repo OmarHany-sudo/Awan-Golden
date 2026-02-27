@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awan Golden Company - Hotel Reservations Makkah & Madinah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --emerald-dark: #064e3b;
+            --emerald: #059669;
+            --emerald-light: #10b981;
+            --gold: #d4af37;
+            --gold-light: #f4d03f;
+            --gold-dark: #b8860b;
+            --white: #ffffff;
+            --cream: #faf9f6;
+            --gray-light: #f3f4f6;
+            --gray: #6b7280;
+            --dark: #1f2937;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .company-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .company-subtitle {
+            font-size: 0.95rem;
+            color: var(--white);
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 50%, #047857 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 1;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--emerald-dark);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            border: 2px solid transparent;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.5);
+            border-color: var(--white);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-top: 1.5rem;
+        }
+
+        /* Hotels Section */
+        .hotels-section {
+            background: var(--white);
+        }
+
+        .hotels-section:nth-child(even) {
+            background: var(--cream);
+        }
+
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .hotel-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .hotel-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--emerald-light) 0%, var(--emerald) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hotel-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hotel-icon {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+
+        .hotel-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--emerald-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .hotel-content {
+            padding: 1.8rem;
+        }
+
+        .hotel-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--emerald-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .hotel-description {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .book-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+            color: var(--white);
+            padding: 0.9rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .book-button:hover {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--emerald-dark);
+            transform: scale(1.02);
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .how-it-works::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .how-it-works .section-title {
+            color: var(--white);
+        }
+
+        .how-it-works .section-title::after {
+            background: var(--gold);
+        }
+
+        .how-it-works .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .step-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: var(--gold);
+            color: var(--emerald-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--cream);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--gray-light);
+            transform: translateX(-5px);
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        .contact-text h4 {
+            font-size: 1.1rem;
+            color: var(--emerald-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-text p {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            margin-top: 1rem;
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .contact-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+            padding: 4rem 3rem;
+            border-radius: 30px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 30px 60px rgba(5, 150, 105, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .contact-card-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--emerald-dark);
+            color: var(--white);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+            margin: 2rem 0;
+        }
+
+        .footer-copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-visual {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--emerald-dark);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hotels-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .company-name {
+                font-size: 1.4rem;
+            }
+
+            .company-subtitle {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .contact-card {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="company-name">Awan Golden Company</div>
+                <div class="company-subtitle">Hotel Reservations – Makkah & Madinah</div>
+            </div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#makkah">فنادق مكة</a></li>
+                    <li><a href="#madinah">فنادق المدينة</a></li>
+                    <li><a href="#how-it-works">كيفية الحجز</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge fade-in">حجوزات فنادق مكة والمدينة</div>
+            <h1 class="fade-in">احجز سكنك في مكة والمدينة بأفضل المواقع القريبة من الحرم</h1>
+            <p class="fade-in">تجربة حجز سهلة وآمنة مع خيارات فنادق مميزة</p>
+            <a href="#makkah" class="cta-button fade-in">ابدأ الحجز الآن</a>
+        </div>
+    </section>
+
+    <!-- Makkah Hotels Section -->
+    <section class="hotels-section" id="makkah">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title fade-in">فنادق مكة</h2>
+                <p class="section-subtitle fade-in">اختر من أفضل الفنادق القريبة من المسجد الحرام</p>
+            </div>
+            <div class="hotels-grid">
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Al Safwa</h3>
+                        <p class="hotel-description">فندق فاخر يقع في قلب مكة المكرمة، يوفر إطلالات رائعة على الحرم المكي وخدمات عالمية المستوى</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">مميز</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Clock Tower</h3>
+                        <p class="hotel-description">أبراج الساعة الملكية - موقع استثنائي مباشرةً بجوار المسجد الحرام مع مرافق فاخرة</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Jabal Omar</h3>
+                        <p class="hotel-description">مجمع جبل عمر الفاخر - إطلالات بانورامية على الحرم وخدمات استثنائية للضيوف الكرام</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">مميز</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Makkah Towers</h3>
+                        <p class="hotel-description">أبراج مكة - موقع متميز قريب من الحرم مع غرف فاخرة وخدمات متكاملة</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Sanoud</h3>
+                        <p class="hotel-description">فندق سنود - تجربة إقامة فاخرة مع خدمات شخصية وموقع استراتيجي متميز</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">مميز</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Makarem Ajyad</h3>
+                        <p class="hotel-description">مكارم أجياد - ضيافة عربية أصيلة مع مرافق عصرية وخدمات راقية</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Maysan Al Maqam</h3>
+                        <p class="hotel-description">ميسان المقام - فندق عصري يوفر تجربة إقامة مريحة بجوار المسجد الحرام</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">مميز</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Al Masa Grand</h3>
+                        <p class="hotel-description">الماسة جراند - فندق فاخر يجمع بين الأناقة والراحة في موقع متميز</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Wahat Ajyad</h3>
+                        <p class="hotel-description">واحة أجياد - ملاذ هادئ يوفر إقامة مريحة مع خدمات متميزة وموقع ممتاز</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Madinah Hotels Section -->
+    <section class="hotels-section" id="madinah">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title fade-in">فنادق المدينة</h2>
+                <p class="section-subtitle fade-in">أفضل الفنادق القريبة من المسجد النبوي الشريف</p>
+            </div>
+            <div class="hotels-grid">
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Movenpick</h3>
+                        <p class="hotel-description">موفنبيك المدينة - فندق عالمي فاخر يوفر خدمات استثنائية وإطلالات رائعة</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">مميز</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Al Haram</h3>
+                        <p class="hotel-description">فندق الحرم - موقع متميز قريب من المسجد النبوي مع خدمات راقية</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Concorde Al Khair</h3>
+                        <p class="hotel-description">كونكورد الخير - تجربة إقامة فاخرة مع ضيافة عربية أصيلة وخدمات متميزة</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">مميز</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Al Ansar</h3>
+                        <p class="hotel-description">فندق الأنصار - موقع استراتيجي ممتاز مع مرافق عصرية وخدمات شاملة</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Triple One</h3>
+                        <p class="hotel-description">تريبل وان - فندق عصري يقدم تجربة إقامة فريدة مع خدمات شخصية</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">مميز</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Kayan International</h3>
+                        <p class="hotel-description">كيان إنترناشيونال - فندق دولي يوفر معايير عالمية من الراحة والخدمة</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+
+                <div class="hotel-card scale-in">
+                    <div class="hotel-image">
+                        <span class="hotel-badge">فاخر</span>
+                        <div class="hotel-icon">🏨</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">Hyatt International</h3>
+                        <p class="hotel-description">حياة إنترناشيونال - علامة فاخرة عالمية تقدم تجربة إقامة استثنائية</p>
+                        <button class="book-button">طلب حجز</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title fade-in">كيفية الحجز</h2>
+                <p class="section-subtitle fade-in">خطوات بسيطة لحجز إقامتك</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card slide-in-right">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">اختر الفندق المناسب</h3>
+                    <p class="step-description">تصفح مجموعتنا المختارة من الفنادق الفاخرة في مكة والمدينة واختر ما يناسب احتياجاتك</p>
+                </div>
+
+                <div class="step-card slide-in-right">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">حدد التواريخ</h3>
+                    <p class="step-description">اختر تواريخ إقامتك المفضلة وعدد الضيوف للحصول على أفضل العروض المتاحة</p>
+                </div>
+
+                <div class="step-card slide-in-right">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">أكد الحجز بسهولة</h3>
+                    <p class="step-description">تواصل معنا عبر واتساب لتأكيد حجزك واستلام تأكيد الحجز فوراً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2 class="contact-title fade-in">تواصل معنا</h2>
+                    
+                    <div class="contact-item fade-in">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h4>العنوان</h4>
+                            <p>Makkah – CV68+CP5 International Center</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item fade-in">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <h4>الهاتف</h4>
+                            <p>+966551570590</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/966551570590" class="whatsapp-button fade-in" target="_blank">
+                        <span>💬</span>
+                        تواصل عبر واتساب
+                    </a>
+                </div>
+
+                <div class="contact-visual">
+                    <div class="contact-card scale-in">
+                        <div class="contact-card-icon">🕋</div>
+                        <h3>Awan Golden Company</h3>
+                        <p>نحن هنا لمساعدتك في حجز إقامتك المثالية في مكة والمدينة. تواصل معنا الآن للحصول على أفضل العروض.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Awan Golden Company</div>
+            <div class="footer-tagline">Hotel Reservations – Makkah & Madinah</div>
+            <div class="footer-divider"></div>
+            <div class="footer-copyright">
+                © 2025 Awan Golden Company. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-in-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.15)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Book button click handler
+        document.querySelectorAll('.book-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const hotelName = this.parentElement.querySelector('.hotel-name').textContent;
+                window.open(`https://wa.me/966551570590?text=أرغب في حجز فندق: ${hotelName}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
